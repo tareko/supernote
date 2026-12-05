@@ -13,10 +13,12 @@
 #
 # Usage:
 #   ./install-system.sh              install into the system backends dir (needs sudo)
-#   ./install-system.sh --print      only show the commands, change nothing
+#   ./install-system.sh uninstall    remove it again (needs sudo)
+#   ./install-system.sh --print      only show the install commands, change nothing
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 dist="$here/dist"
+mime="$here/supernote.xml"
 
 if [ ! -f "$dist/libsndocument.so" ]; then
 	echo "==> building first"
@@ -36,7 +38,10 @@ case "$mode" in
 	cat <<EOF
 sudo install -m 755 "$dist/libsndocument.so" "$backends/libsndocument.so"
 sudo install -m 644 "$dist/supernote.papers-backend" "$backends/supernote.papers-backend"
+sudo install -m 644 "$mime" /usr/share/mime/packages/supernote.xml
+sudo update-mime-database /usr/share/mime
 # then restart Papers and open a .note / .mark directly
+# remove it again with: ./install-system.sh uninstall
 EOF
 	;;
 install)
@@ -50,16 +55,40 @@ install)
 	set -x
 	sudo install -m 755 "$dist/libsndocument.so" "$backends/libsndocument.so"
 	sudo install -m 644 "$dist/supernote.papers-backend" "$backends/supernote.papers-backend"
+	sudo install -m 644 "$mime" /usr/share/mime/packages/supernote.xml
+	sudo update-mime-database /usr/share/mime
 	set +x
 	echo
 	echo "installed.  Papers scans that directory at startup, so restart it and open a"
 	echo "Supernote file directly:"
 	echo "    papers \"$(cd "$here/../.." && pwd)/20261202_Outline.note\""
 	echo "    papers \"$(cd "$here/../.." && pwd)/healthcare under siege in Gaza.pdf.mark\""
-	echo "remove with:  sudo rm $backends/libsndocument.so $backends/supernote.papers-backend"
+	echo "remove with:  ./install-system.sh uninstall"
+	;;
+uninstall)
+	if ! command -v sudo >/dev/null 2>&1; then
+		echo "uninstall-system.sh: no sudo on PATH; as root remove:" >&2
+		exec "$0" --print-uninstall >&2
+	fi
+	set -x
+	sudo rm -f "$backends/libsndocument.so" "$backends/supernote.papers-backend"
+	sudo rm -f /usr/share/mime/packages/supernote.xml
+	sudo update-mime-database /usr/share/mime
+	set +x
+	echo
+	echo "removed the Papers backend.  Restart Papers; .note/.mark files no longer"
+	echo "have a viewer from Papers (the standalone app can be reinstalled with"
+	echo "./install-desktop.sh)."
+	;;
+--print-uninstall)
+	cat <<EOF
+sudo rm -f "$backends/libsndocument.so" "$backends/supernote.papers-backend"
+sudo rm -f /usr/share/mime/packages/supernote.xml
+sudo update-mime-database /usr/share/mime
+EOF
 	;;
 *)
-	echo "usage: $0 [install|--print]" >&2
+	echo "usage: $0 [install|uninstall|--print|--print-uninstall]" >&2
 	exit 2
 	;;
 esac

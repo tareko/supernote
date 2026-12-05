@@ -296,6 +296,44 @@ What to put in the repo, and what to expect:
 * **Trademark:** say "unofficial, not affiliated with or endorsed by Ratta/Supernote",
   and don't ship their logo.
 
+## Uninstalling
+
+The two halves are independent — removing one leaves the other working.
+
+**The viewer (no root).**
+
+```sh
+./install-desktop.sh uninstall
+```
+
+removes `~/.local/bin/snview`, `snview-pdf`, `snview-thumbnail`, the menu entry, the
+thumbnailer and the MIME registration, then refreshes the desktop and MIME databases.
+Your files are untouched.  Converted PDFs stay in `~/.cache/snview-papers/`; clear them
+with `rm -rf ~/.cache/snview*`.
+
+**The Papers backend (root).**
+
+```sh
+sudo ./papers-backend/install-system.sh uninstall
+```
+
+removes `libsndocument.so`, its descriptor and `/usr/share/mime/packages/supernote.xml`.
+Restart Papers afterwards; `.note`/`.mark` then have no viewer again (the MIME types
+disappear, so GIO treats them as plain files).
+
+**Keeping the backend and dropping the viewer.**  This works, but keep the MIME
+registration — it is what makes GIO hand the file to Papers.  `install-system.sh`
+installs it system-wide, so only people who removed the backend *and* never installed
+it system-wide need the viewer's copy.  Point the file types at Papers with:
+
+```sh
+xdg-mime default org.gnome.Papers.desktop application/x-supernote-note
+xdg-mime default org.gnome.Papers.desktop application/x-supernote-mark
+```
+
+Nothing else is installed: no daemon, no service, no files outside
+`~/.local/bin`, `~/.local/share` and `~/.cache`.
+
 ## Known limits
 
 * Read-only: no editing and no stroke extraction — layers also carry `TOTALPATH`

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-supernote-note">
+    <comment>Supernote notebook</comment>
+    <comment xml:lang="en">Supernote notebook</comment>
+    <glob pattern="*.note" weight="60"/>
+    <icon name="x-office-document"/>
+  </mime-type>
+  <mime-type type="application/x-supernote-mark">
+    <comment>Supernote PDF annotation layer</comment>
+    <comment xml:lang="en">Supernote PDF annotation layer</comment>
+    <glob pattern="*.mark" weight="60"/>
+    <icon name="x-office-document"/>
+  </mime-type>
+</mime-info>
