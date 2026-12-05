@@ -1,0 +1,13 @@
+# build products
+papers-backend/dist/
+__pycache__/
+*.pyc
+*.o
+*.so
+
+# verification scratch
+.ref-cache/
+
+# local noise
+*.log
+.DS_Store

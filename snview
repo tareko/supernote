@@ -1,0 +1,13 @@
+#!/bin/sh
+# snview — Supernote viewer launcher.
+#
+# Uses the native GTK window when PyGObject is available, otherwise the local
+# web viewer in a standalone browser window (Chrome/Chromium app mode).
+# Both are the same decoder; see README.md.
+self=$(readlink -f -- "$0" 2>/dev/null || echo "$0")
+here=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+
+if python3 -c 'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("Gdk", "3.0")' 2>/dev/null; then
+	exec python3 "$here/snview-gtk.py" "$@"
+fi
+exec python3 "$here/snview.py" --window --port 0 "$@"

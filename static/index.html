@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Supernote viewer</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+	<header>
+		<h1 id="doc-name">Supernote viewer</h1>
+		<span id="doc-kind" class="badge"></span>
+		<div class="spacer"></div>
+		<label class="toggle" title="Handwriting ink (h)">
+			<input type="checkbox" id="toggle-ink" checked> Ink
+		</label>
+		<label class="toggle" title="Highlights from the .mark file (l)">
+			<input type="checkbox" id="toggle-hl" checked> Highlights
+		</label>
+		<select id="zoom" title="Zoom">
+			<option value="fit">Fit width</option>
+			<option value="page">Fit page</option>
+			<option value="1">100%</option>
+			<option value="2">200%</option>
+		</select>
+		<a id="download" class="button" download title="Download this page as PNG">PNG</a>
+	</header>
+
+	<nav id="rail" aria-label="Pages"></nav>
+
+	<main id="stage">
+		<div id="spinner" hidden>rendering…</div>
+		<img id="page" alt="page">
+		<div id="error" hidden></div>
+	</main>
+
+	<footer>
+		<button id="prev" title="Previous page (←)">←</button>
+		<span id="counter">–</span>
+		<button id="next" title="Next page (→)">→</button>
+		<div class="spacer"></div>
+		<span id="hint">← → page · i ink · l highlights · f fit</span>
+	</footer>
+
+	<script src="/static/app.js"></script>
+</body>
+</html>

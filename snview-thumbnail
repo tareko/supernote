@@ -1,0 +1,14 @@
+#!/bin/sh
+# snview-thumbnail — freedesktop thumbnailer for .note / .mark files.
+#
+# Called by the file manager as:  snview-thumbnail %i %o %s
+#   %i  input path         %o  output PNG path        %s  max size in pixels
+here=$(readlink -f -- "$0" 2>/dev/null || echo "$0")
+here=$(CDPATH= cd -- "$(dirname -- "$here")" && pwd)
+
+if [ "$#" -lt 3 ]; then
+	echo "usage: snview-thumbnail INPUT OUTPUT SIZE" >&2
+	exit 2
+fi
+
+exec python3 "$here/snview.py" --thumbnail "$1" "$2" "$3" >/dev/null

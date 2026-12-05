@@ -1,0 +1,28 @@
+#!/bin/sh
+# snview-pdf — open a Supernote file in your normal PDF viewer (Papers/Evince).
+#
+# Converts every page to a lossless PDF in ~/.cache/snview-papers/ and hands it to
+# Papers.  The PDF is rebuilt on each run, so it always reflects the current .note/.mark.
+here=$(readlink -f -- "$0" 2>/dev/null || echo "$0")
+here=$(CDPATH= cd -- "$(dirname -- "$here")" && pwd)
+
+if [ "$#" -lt 1 ]; then
+	echo "usage: snview-pdf FILE.note|FILE.mark [FILE...]" >&2
+	exit 2
+fi
+
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/snview-papers"
+mkdir -p "$cache"
+
+# one PDF per input, named after the file
+pdf=$cache/$(basename "$1").pdf
+python3 "$here/snview.py" --to-pdf "$pdf" "$@" >/dev/null || exit 1
+echo "snview-pdf: $pdf"
+
+# prefer the GNOME document viewer, then any PDF handler
+for viewer in papers evince; do
+	if command -v "$viewer" >/dev/null 2>&1; then
+		exec "$viewer" "$pdf"
+	fi
+done
+exec xdg-open "$pdf"
