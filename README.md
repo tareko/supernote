@@ -14,6 +14,20 @@ viewer that decodes them on your machine:
 
 Nothing is uploaded anywhere; the server binds to `127.0.0.1` only.
 
+## Prebuilt packages
+
+Ubuntu 26.04 (amd64, built against Papers 50.2) `.deb` files are attached to the
+[latest release](https://github.com/tareko/supernote/releases/latest):
+
+```sh
+sudo apt install ./supernote-common_*.deb ./snview_*.deb ./supernote-papers-backend_*.deb
+```
+
+Restart Papers afterwards; `.note`/`.mark` files then open in it directly.  For any
+other distribution or Papers version, build from source instead — `papers-backend/build.sh`
+plus `papers-backend/install-system.sh`, or `dpkg-buildpackage -us -uc -b` with the
+packaging in `debian/`.
+
 ## Quick start
 
 ```sh
