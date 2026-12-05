@@ -1,7 +1,7 @@
 # snview — a local viewer for Supernote `.note` and `.mark` files
 
 Ratta/Supernote keeps notebooks and PDF annotations in undocumented binary containers
-(`MyNotes.note`, `Paper.pdf.mark`). This directory holds a small, dependency-light
+(`MyNotes.note`, `Paper.pdf.mark`). This repository holds a small, dependency-light
 viewer that decodes them on your machine:
 
 * **`.note`** — notebooks: every page, all layers, the paper template, the handwriting.
@@ -17,11 +17,12 @@ Nothing is uploaded anywhere; the server binds to `127.0.0.1` only.
 ## Quick start
 
 ```sh
-cd ~/workspace/supernote
+git clone https://github.com/tareko/supernote.git
+cd supernote
 
-python3 viewer/snview.py 20261202_Outline.note            # notebook
-python3 viewer/snview.py "healthcare under siege in Gaza.pdf.mark"   # annotated PDF
-python3 viewer/snview.py *.note *.mark                     # several at once
+python3 snview.py MY.note                # notebook
+python3 snview.py MY.pdf.mark            # annotated PDF
+python3 snview.py MY.note MY.pdf.mark    # several at once
 ```
 
 It prints `snview: serving 2 document(s) at http://127.0.0.1:8765/` and opens the
@@ -31,7 +32,7 @@ There is a page rail with thumbnails, a PNG button per page, and `--export DIR`
 to dump every page as PNG without starting a server:
 
 ```sh
-python3 viewer/snview.py --export out/ 20261202_Outline.note "…gaza.pdf.mark"
+python3 snview.py --export out/ MY.note "MY.pdf.mark"
 ```
 
 ## As a Linux desktop app
@@ -104,7 +105,7 @@ PDF, DjVu, TIFF, comics, XPS. It is a real, working extension point:
 | loader | `g_module_open(dir/module, 0)` then `g_module_symbol(..., "pps_backend_query_type")` | same pattern |
 | user-level override | **yes** — `PPS_BACKENDS_DIR` replaces the directory | **yes** — `EV_BACKENDS_DIR` |
 
-`viewer/papers-backend/` is such a backend for `.note`/`.mark`, implemented natively in
+`papers-backend/` is such a backend for `.note`/`.mark`, implemented natively in
 C — the container parser, the `RATTA_RLE` decoder and the highlight metadata are all in
 `sndocument.c`, and a `.mark`'s PDF page is rasterised by loading Papers' own PDF backend
 module and using its `PpsDocument`.  **No subprocesses**: this matters because the
@@ -112,7 +113,7 @@ AppArmor profile blocks exec and denies user-owned `*.py*` (see below), so a bac
 shells out to `snview.py` could never run inside Papers.
 
 ```sh
-cd viewer/papers-backend
+cd papers-backend
 ./build.sh             # -> dist/libsndocument.so + descriptor + papers-probe
 ./install-system.sh    # the install path: one sudo, into the dir the profile allows
 ```
@@ -221,7 +222,7 @@ Two kinds of check are deliberately separated:
   text?" is printed, not gated. Those rectangles are muPDF *glyph boxes*, a little
   taller than the ink (font ascent/descent), and on dense two-column papers any offset
   within a line still lands on text, so the probe cannot discriminate there. On the A4
-  paper in this workspace it peaks exactly at offset 0. Both available rasterisers
+  paper in our test files it peaks exactly at offset 0. Both available rasterisers
   (poppler and mupdf) agree to within 0.001, so this is a property of the stored boxes,
   not of the renderer.
 
@@ -250,7 +251,7 @@ A `.mark` file is the same container with `LAYERTYPE:MARK` ink layers, plus head
 
 The two rect lists describe the same rectangles in the two coordinate systems, so
 `pdf_transform()` recovers the exact scale and offset per page instead of guessing —
-on the A4 paper in this workspace that is 3.2247 px/pt with a sub-pixel offset.
+on the A4 paper in our test files that is 3.2247 px/pt with a sub-pixel offset.
 `PAGE<n>` is the PDF page number (1-based): the sample mark skips 3 and 4, which is
 only possible if the numbering follows the PDF rather than the edit order.
 
@@ -288,7 +289,7 @@ What to put in the repo, and what to expect:
   worth trying but not worth counting on.
 * **Licensing:** the backend links `libppsdocument` (GPL-2.0-or-later), so
   `papers-backend/` is GPL-2.0-or-later — see `papers-backend/LICENSE`, which also
-  covers the vendored headers.  The Python viewer in `viewer/` is a separate work and
+  covers the vendored headers.  The Python viewer files here are a separate work and
   can carry its own licence; the file-format knowledge came from
   [supernote-tool](https://github.com/jya-dev/supernote-tool) (Apache-2.0), so keep that
   attribution.
@@ -307,5 +308,5 @@ What to put in the repo, and what to expect:
   underline/strikethrough are drawn as bands since only their boxes are stored.
 * Only Manta-era files (`APPLY_EQUIPMENT:N5`, 1920×2560) are exercised here; the older
   X-series `SN_ASA_COMPRESS` path (1404×1872) is implemented but untested.
-* Page 5 of `20261202_Outline.note` is a ruled page holding one small mark — that is
+* Page 5 of `MY.note` is a ruled page holding one small mark — that is
   what the file contains, not a decode failure.
