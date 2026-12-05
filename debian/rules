@@ -1,0 +1,51 @@
+#!/usr/bin/make -f
+# debian/rules for snview — three binary packages from one native source tree.
+
+DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
+# Papers' backend ABI directory, e.g. 6 in /usr/lib/<triplet>/papers/6/backends
+PAPERS_ABI ?= $(shell ls -d /usr/lib/$(DEB_HOST_MULTIARCH)/papers/*/ 2>/dev/null | sed -e 's|.*/papers/||' -e 's|/.*||' | head -1)
+ifeq ($(PAPERS_ABI),)
+PAPERS_ABI := 6
+endif
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	./papers-backend/build.sh
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	# --- snview: the viewer ------------------------------------------------
+	install -d debian/snview/usr/share/snview/static
+	install -m644 snformat.py snview.py snview-gtk.py debian/snview/usr/share/snview/
+	install -m644 static/index.html static/app.js static/style.css \
+		debian/snview/usr/share/snview/static/
+	install -d debian/snview/usr/bin
+	install -m755 debian/bin/snview debian/bin/snview-pdf debian/bin/snview-thumbnail \
+		debian/snview/usr/bin/
+	install -d debian/snview/usr/share/applications debian/snview/usr/share/thumbnailers
+	install -m644 debian/snview.desktop debian/snview/usr/share/applications/snview.desktop
+	install -m644 debian/snview.thumbnailer debian/snview/usr/share/thumbnailers/snview.thumbnailer
+	install -d debian/snview/usr/share/icons/hicolor/scalable/apps
+	install -m644 icon.svg debian/snview/usr/share/icons/hicolor/scalable/apps/snview.svg
+	# --- supernote-common: the MIME definitions ---------------------------
+	install -d debian/supernote-common/usr/share/mime/packages
+	install -m644 papers-backend/supernote.xml \
+		debian/supernote-common/usr/share/mime/packages/supernote.xml
+	# --- supernote-papers-backend: the Papers module ----------------------
+	install -d debian/supernote-papers-backend/usr/lib/$(DEB_HOST_MULTIARCH)/papers/$(PAPERS_ABI)/backends
+	install -m755 papers-backend/dist/libsndocument.so \
+		debian/supernote-papers-backend/usr/lib/$(DEB_HOST_MULTIARCH)/papers/$(PAPERS_ABI)/backends/libsndocument.so
+	install -m644 papers-backend/dist/supernote.papers-backend \
+		debian/supernote-papers-backend/usr/lib/$(DEB_HOST_MULTIARCH)/papers/$(PAPERS_ABI)/backends/supernote.papers-backend
+
+override_dh_makeshlibs:
+
+override_dh_missing:
+	dh_missing --exclude 'papers-backend/*' --exclude install-desktop.sh \
+		--exclude verify.py --exclude README.md --exclude LICENSE \
+		--exclude ref_md5.py --exclude ref_oracle.py

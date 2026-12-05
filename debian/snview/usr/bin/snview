@@ -1,0 +1,7 @@
+#!/bin/sh
+# snview — view Supernote .note/.mark files (packaged launcher).
+set -eu
+if python3 -c 'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("Gdk", "3.0")' 2>/dev/null; then
+	exec python3 /usr/share/snview/snview-gtk.py "$@"
+fi
+exec python3 /usr/share/snview/snview.py --window --port 0 "$@"

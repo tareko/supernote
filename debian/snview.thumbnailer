@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/bin/snview-thumbnail
+Exec=/usr/bin/snview-thumbnail %i %o %s
+MimeType=application/x-supernote-note;application/x-supernote-mark;

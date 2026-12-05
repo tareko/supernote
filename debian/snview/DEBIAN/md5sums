@@ -1,0 +1,17 @@
+4aa604ee5c4b8008a33a4f5a55c01ffd  usr/bin/snview
+ca7fd628e299e6ed59f8647c2361f167  usr/bin/snview-pdf
+40b78cf5aa3c955d282bd8782c82e05b  usr/bin/snview-thumbnail
+ce03fb254fab836c48e3fd81650629a5  usr/share/applications/snview.desktop
+703a7dc2b2c68b9bdd703105e8839056  usr/share/doc/snview/changelog.gz
+020e43bac81c3ed32b10df8f39fd6ede  usr/share/doc/snview/copyright
+5c0c3d74c83d6db1009da8a79280197c  usr/share/icons/hicolor/scalable/apps/snview.svg
+176699d6f512231246b8a2d77a154c88  usr/share/man/man1/snview-pdf.1.gz
+b19d27febaf5ac91208a37af5fb97dce  usr/share/man/man1/snview-thumbnail.1.gz
+9a8927ea30b24a1fca562d6a71edd79d  usr/share/man/man1/snview.1.gz
+2489c67d59e106af1491be53db006c0f  usr/share/snview/snformat.py
+8ba6b778f20e5d82ebb2e93f20b7b1a1  usr/share/snview/snview-gtk.py
+b1e3da7c59af31572b8ba544ce733855  usr/share/snview/snview.py
+25426a23d41e00d0f59d27c01d8815b1  usr/share/snview/static/app.js
+5f4ec2e3cf945f669911319ec32d8f9b  usr/share/snview/static/index.html
+cd959cb90010f4f7645385718aa3b574  usr/share/snview/static/style.css
+4473e11645c6c2c91c9ef9a6fdbc2b6d  usr/share/thumbnailers/snview.thumbnailer

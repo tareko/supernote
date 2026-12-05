@@ -1,0 +1,14 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: snview
+Upstream-Contact: Tarek Loubani <tarek@tarek.org>
+Source: https://github.com/tareko/supernote
+Comment: Unofficial. Not affiliated with or endorsed by Ratta / Supernote.
+
+Files: *
+Copyright: 2025-2026 Tarek Loubani
+License: GPL-2+
+
+Files: papers-backend/include/*
+Copyright: 2004-2025 GNOME Papers contributors
+Comment: Vendored, unmodified public headers from GNOME Papers.
+License: GPL-2+

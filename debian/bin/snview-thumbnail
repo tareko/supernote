@@ -1,0 +1,8 @@
+#!/bin/sh
+# snview-thumbnail — freedesktop thumbnailer: snview-thumbnail %i %o %s
+set -eu
+if [ "$#" -lt 3 ]; then
+	echo "usage: snview-thumbnail INPUT OUTPUT SIZE" >&2
+	exit 2
+fi
+exec python3 /usr/share/snview/snview.py --thumbnail "$1" "$2" "$3" >/dev/null

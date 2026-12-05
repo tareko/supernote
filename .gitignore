@@ -11,3 +11,15 @@ __pycache__/
 # local noise
 *.log
 .DS_Store
+
+# dpkg-buildpackage artefacts
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper
+debian/tmp/
+release/
+*.deb
+*.buildinfo
+*.changes

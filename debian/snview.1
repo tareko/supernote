@@ -1,0 +1,27 @@
+.TH SNVIEW 1 "December 2025" "snview 1.0.0" "User Commands"
+.SH NAME
+snview \- view Supernote .note and .mark files
+.SH SYNOPSIS
+.B snview
+[\fIOPTION\fR...] [\fIFILE\fR...]
+.SH DESCRIPTION
+.B snview
+opens a native GTK window showing Supernote notebooks (.note) and the ink and
+highlight annotations of an annotated PDF (.mark), composited onto the PDF page
+they belong to.  With no file it opens an empty window with
+.I File\ ->\ Open.
+.SH OPTIONS
+.TP
+.B \-\-export \fIDIR\fR
+Write every page as PNG into DIR and exit.
+.TP
+.B \-\-to-pdf \fIOUT.pdf\fR
+Write a lossless PDF and exit.
+.TP
+.B \-\-port \fIPORT\fR
+Port for the local web viewer (0 picks a free one).
+.SH SEE ALSO
+.BR papers (1),
+.BR snview-pdf (1)
+.SH AUTHOR
+Tarek Loubani.  Unofficial; not affiliated with Ratta / Supernote.

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Supernote Viewer
+GenericName=E-ink notebook viewer
+Comment=View Supernote .note and .mark files
+Exec=snview %F
+Icon=snview
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/x-supernote-note;application/x-supernote-mark;
+Keywords=supernote;note;mark;notebook;eink;ratta;
+StartupNotify=true

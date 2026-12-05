@@ -1,0 +1,19 @@
+Package: supernote-papers-backend
+Source: snview
+Version: 1.0.0
+Architecture: amd64
+Maintainer: Tarek Loubani <tarek@tarek.org>
+Installed-Size: 54
+Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.80.0), libjson-glib-1.0-0 (>= 1.5.2), libppsdocument-4.0-6 (>= 50.0), supernote-common (= 1.0.0)
+Recommends: papers
+Section: graphics
+Priority: optional
+Homepage: https://github.com/tareko/supernote
+Description: GNOME Papers document backend for Supernote files
+ A Papers backend module that lets the GNOME document viewer open Supernote
+ notebooks and annotated PDFs directly, with the usual page navigation,
+ zooming and thumbnails.
+ .
+ It decodes in process and renders the PDF through Papers' own PDF backend, so
+ it works inside the AppArmor-confined viewer.  Papers must be restarted after
+ installation.  Rebuild this package when Papers changes its document ABI.

@@ -611,31 +611,6 @@ grey_argb (guint8 grey)
 	return 0xFF000000u | ((guint32) grey << 16) | ((guint32) grey << 8) | grey;
 }
 
-/* Draw a device-space grey plane into `cr`, scaled by f. */
-static void
-paint_grey_plane (cairo_t *cr, const guint8 *plane, gint dw, gint dh, gdouble f)
-{
-	guint32 *buf = g_malloc_n ((gsize) dw * dh, sizeof (guint32));
-	for (gsize i = 0; i < (gsize) dw * dh; i++) {
-		guint8 grey = plane[i];
-		buf[i] = grey_argb (grey == SN_TRANSPARENT ? 0xFF : grey);
-	}
-
-	cairo_surface_t *surface = cairo_image_surface_create_for_data (
-	    (guchar *) buf, CAIRO_FORMAT_ARGB32, dw, dh, dw * 4);
-	cairo_surface_mark_dirty (surface);
-
-	cairo_save (cr);
-	cairo_scale (cr, f, f);
-	cairo_set_source_surface (cr, surface, 0, 0);
-	cairo_pattern_set_filter (cairo_get_source (cr), CAIRO_FILTER_GOOD);
-	cairo_paint (cr);
-	cairo_restore (cr);
-
-	cairo_surface_destroy (surface);
-	g_free (buf);
-}
-
 /* Draw a device-space ink plane as a transparent overlay, scaled by f. */
 static void
 paint_ink_plane (cairo_t *cr, const guint8 *plane, gint dw, gint dh, gdouble f)

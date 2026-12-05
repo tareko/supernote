@@ -1,0 +1,4 @@
+[Papers Backend]
+Module=sndocument
+TypeDescription=Supernote notebooks and annotations
+MimeType=application/x-supernote-note;application/x-supernote-mark;

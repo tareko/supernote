@@ -1,0 +1,6 @@
+snview (1.0.0) resolute; urgency=medium
+
+  * Initial release: viewer for Supernote .note/.mark files and a native
+    GNOME Papers document backend.
+
+ -- Tarek Loubani <tarek@tarek.org>  Sun, 07 Dec 2025 06:00:00 +0000

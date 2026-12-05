@@ -1,0 +1,51 @@
+Source: snview
+Section: graphics
+Priority: optional
+Maintainer: Tarek Loubani <tarek@tarek.org>
+Build-Depends: debhelper-compat (= 13),
+ gcc, pkg-config,
+ libglib2.0-dev, libjson-glib-dev, libcairo2-dev, libgdk-pixbuf-2.0-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/tareko/supernote
+Vcs-Git: https://github.com/tareko/supernote.git
+Vcs-Browser: https://github.com/tareko/supernote
+Rules-Requires-Root: no
+
+Package: supernote-common
+Architecture: all
+Depends: ${misc:Depends}
+Description: shared MIME definitions for Supernote .note and .mark files
+ Registers application/x-supernote-note and application/x-supernote-mark so
+ file managers and document viewers can recognise Supernote notebooks and
+ PDF annotation layers.
+ .
+ It is used by both snview and supernote-papers-backend.
+
+Package: snview
+Architecture: all
+Depends: ${misc:Depends},
+ supernote-common (= ${binary:Version}),
+ python3-gi, gir1.2-gtk-3.0, python3-numpy, python3-pil
+Recommends: papers | evince,
+ poppler-utils | mupdf-tools
+Description: viewer for Supernote .note and .mark files
+ Decodes the undocumented Supernote container format: notebooks with their
+ layers and paper templates, and the ink and highlight annotations of a PDF.
+ .
+ Provides a native GTK3 window, a local web viewer bound to 127.0.0.1, PNG and
+ lossless PDF export, page geometry output and a file-manager thumbnailer.
+
+Package: supernote-papers-backend
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends},
+ libppsdocument-4.0-6 (>= 50.0),
+ supernote-common (= ${binary:Version})
+Recommends: papers
+Description: GNOME Papers document backend for Supernote files
+ A Papers backend module that lets the GNOME document viewer open Supernote
+ notebooks and annotated PDFs directly, with the usual page navigation,
+ zooming and thumbnails.
+ .
+ It decodes in process and renders the PDF through Papers' own PDF backend, so
+ it works inside the AppArmor-confined viewer.  Papers must be restarted after
+ installation.  Rebuild this package when Papers changes its document ABI.

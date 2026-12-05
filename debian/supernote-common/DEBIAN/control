@@ -1,0 +1,15 @@
+Package: supernote-common
+Source: snview
+Version: 1.0.0
+Architecture: all
+Maintainer: Tarek Loubani <tarek@tarek.org>
+Installed-Size: 11
+Section: graphics
+Priority: optional
+Homepage: https://github.com/tareko/supernote
+Description: shared MIME definitions for Supernote .note and .mark files
+ Registers application/x-supernote-note and application/x-supernote-mark so
+ file managers and document viewers can recognise Supernote notebooks and
+ PDF annotation layers.
+ .
+ It is used by both snview and supernote-papers-backend.
